@@ -29,9 +29,9 @@ def main():
     Player.containers = (updatable, drawable)  # type: ignore
     Asteroid.containers = (updatable, drawable, asteroids)  # type: ignore
     AsteroidField.containers = updatable  # type: ignore
+    Shot.containers = (updatable, drawable, shots)  # type: ignore
 
     player = Player(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-    # Asteroid(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2, 50)
     AsteroidField()
 
     while running:
