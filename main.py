@@ -18,11 +18,16 @@ def main():
     player = Player(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
     while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
         log_state()
         screen.fill("black")
         clock.tick(60)
         dt = clock.get_time() / 1000
 
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
 
